@@ -151,6 +151,21 @@ nav a:hover, .archives-link:hover { color: #ffe0a2; }
 .menu-section:target { display: block; }
 .portrait { display: block; width: 100%; height: auto; border-radius: .75rem; }
 
+@media (width > 52rem) {
+  .portrait-frame {
+    position: relative;
+    align-self: stretch;
+  }
+
+  .portrait {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% center;
+  }
+}
+
 h2 { margin: 0 0 .75rem; font: 2rem/1.15 EDO, system-ui, sans-serif; color: var(--gold); }
 
 .button {
@@ -209,7 +224,7 @@ iframe {
   .logo { width: min(100%, 24rem); margin: 0 auto .65rem; }
   .content { grid-template-columns: 1fr; }
   .tournament { grid-column: auto; }
-  .portrait { width: min(100%, 24rem); justify-self: center; }
+  .portrait-frame { width: min(100%, 24rem); justify-self: center; }
 }
 
 @media (max-width: 34rem) {
