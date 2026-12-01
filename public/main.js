@@ -1,7 +1,6 @@
 const config = {
   formulaireInscription: '',
   videoYouTube: '',
-  archivesVisibles: false,
 };
 
 function ajouterLien(zone, texte, url) {
@@ -34,51 +33,6 @@ if (/^[\w-]{11}$/.test(video)) {
   live.textContent = 'Le lecteur sera disponible à l’ouverture du direct.';
 }
 
-function ajouterListe(zone, titre, elements) {
-  const enTete = document.createElement('h3');
-  enTete.textContent = titre;
-
-  const liste = document.createElement('ul');
-  for (const texte of elements) {
-    const ligne = document.createElement('li');
-    ligne.textContent = texte;
-    liste.append(ligne);
-  }
-
-  zone.append(enTete, liste);
-}
-
-async function afficherArchives() {
-  const zone = document.querySelector('#archives-contenu');
-
-  if (!config.archivesVisibles) {
-    zone.textContent = 'Les archives seront disponibles prochainement.';
-    return;
-  }
-
-  zone.textContent = 'Chargement des archives…';
-
-  try {
-    const reponse = await fetch('./data/archives.json');
-    if (!reponse.ok) throw new Error('Export indisponible');
-    const donnees = await reponse.json();
-
-    zone.replaceChildren();
-    ajouterListe(zone, 'Équipes', donnees.equipes.map(({ nom, groupe }) =>
-      [nom, groupe].filter(Boolean).join(' · ')
-    ));
-    ajouterListe(zone, 'Calendrier', donnees.matchs.map((match) => {
-      const horaire = [match.date, match.heure].filter(Boolean).join(' à ');
-      return [`${match.equipeA} – ${match.equipeB}`, horaire]
-        .filter(Boolean)
-        .join(' · ');
-    }));
-  } catch {
-    zone.textContent = 'Les archives sont temporairement indisponibles.';
-  }
-}
-
-void afficherArchives();
 const menuButton = document.querySelector('#menu-button');
 const navigation = document.querySelector('#navigation');
 

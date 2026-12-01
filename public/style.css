@@ -43,7 +43,7 @@ nav {
 }
 
 nav a { text-decoration: none; }
-nav a:hover, .archives-link:hover { color: #ffe0a2; }
+nav a:hover { color: #ffe0a2; }
 
 .menu-button {
   display: none;
@@ -122,9 +122,7 @@ nav a:hover, .archives-link:hover { color: #ffe0a2; }
 
 .champions-photo { display: block; width: 100%; height: auto; }
 .champions-content { padding: clamp(1.25rem, 5vw, 4rem); }
-.champions h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
-.archives-link { color: var(--gold); font-weight: 700; text-underline-offset: .25em; }
-.archives-link span { display: inline-block; margin-left: .25em; }
+.champions h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); }
 
 .tournament {
   display: grid;
