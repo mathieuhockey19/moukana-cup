@@ -129,7 +129,6 @@ nav a:hover, .archives-link:hover { color: #ffe0a2; }
 .tournament {
   display: grid;
   grid-column: span 2;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -141,8 +140,15 @@ nav a:hover, .archives-link:hover { color: #ffe0a2; }
   color: var(--muted);
 }
 
-.panel-wide { grid-column: 1 / -1; }
-.panel p { margin: 0; }
+.panel p, .menu-section p { margin: 0; }
+
+.menu-section {
+  display: none;
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.menu-section:target { display: block; }
 .portrait { display: block; width: 100%; height: auto; border-radius: .75rem; }
 
 h2 { margin: 0 0 .75rem; font: 2rem/1.15 EDO, system-ui, sans-serif; color: var(--gold); }
@@ -207,5 +213,5 @@ iframe {
 }
 
 @media (max-width: 34rem) {
-  .champions, .tournament { grid-template-columns: 1fr; }
+  .champions { grid-template-columns: 1fr; }
 }
