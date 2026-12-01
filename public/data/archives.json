@@ -1,0 +1,238 @@
+{
+  "equipes": [
+    {
+      "nom": "Kurva",
+      "groupe": "A"
+    },
+    {
+      "nom": "Equipe 2",
+      "groupe": "A"
+    },
+    {
+      "nom": "Equipe 3",
+      "groupe": "A"
+    },
+    {
+      "nom": "Equipe 4",
+      "groupe": "A"
+    },
+    {
+      "nom": "Equipe 5",
+      "groupe": "B"
+    },
+    {
+      "nom": "Equipe 6",
+      "groupe": "B"
+    },
+    {
+      "nom": "Equipe 7",
+      "groupe": "B"
+    },
+    {
+      "nom": "Equipe 8",
+      "groupe": "B"
+    },
+    {
+      "nom": "Equipe 9",
+      "groupe": "C"
+    },
+    {
+      "nom": "Equipe 10",
+      "groupe": "C"
+    },
+    {
+      "nom": "Equipe 11",
+      "groupe": "C"
+    },
+    {
+      "nom": "Equipe 12",
+      "groupe": "C"
+    },
+    {
+      "nom": "Equipe 13",
+      "groupe": "D"
+    },
+    {
+      "nom": "Equipe 14",
+      "groupe": "D"
+    },
+    {
+      "nom": "Equipe 15",
+      "groupe": "D"
+    },
+    {
+      "nom": "Equipe 16",
+      "groupe": "D"
+    }
+  ],
+  "matchs": [
+    {
+      "id": "M1",
+      "equipeA": "Equipe 1",
+      "equipeB": "Equipe 2",
+      "date": "18/06/2027",
+      "heure": "09:00"
+    },
+    {
+      "id": "M2",
+      "equipeA": "Equipe 1",
+      "equipeB": "Equipe 3",
+      "date": "18/06/2027",
+      "heure": "09:50"
+    },
+    {
+      "id": "M3",
+      "equipeA": "Equipe 1",
+      "equipeB": "Equipe 4",
+      "date": "18/06/2027",
+      "heure": "10:40"
+    },
+    {
+      "id": "M4",
+      "equipeA": "Equipe 2",
+      "equipeB": "Equipe 3",
+      "date": "18/06/2027",
+      "heure": "11:30"
+    },
+    {
+      "id": "M5",
+      "equipeA": "Equipe 2",
+      "equipeB": "Equipe 4",
+      "date": "18/06/2027",
+      "heure": "12:20"
+    },
+    {
+      "id": "M6",
+      "equipeA": "Equipe 3",
+      "equipeB": "Equipe 4",
+      "date": "18/06/2027",
+      "heure": "13:10"
+    },
+    {
+      "id": "M7",
+      "equipeA": "Equipe 5",
+      "equipeB": "Equipe 6",
+      "date": "18/06/2027",
+      "heure": "14:00"
+    },
+    {
+      "id": "M8",
+      "equipeA": "Equipe 5",
+      "equipeB": "Equipe 7",
+      "date": "18/06/2027",
+      "heure": "14:50"
+    },
+    {
+      "id": "M9",
+      "equipeA": "Equipe 5",
+      "equipeB": "Equipe 8",
+      "date": "18/06/2027",
+      "heure": "15:40"
+    },
+    {
+      "id": "M10",
+      "equipeA": "Equipe 6",
+      "equipeB": "Equipe 7",
+      "date": "18/06/2027",
+      "heure": "16:30"
+    },
+    {
+      "id": "M11",
+      "equipeA": "Equipe 6",
+      "equipeB": "Equipe 8",
+      "date": "18/06/2027",
+      "heure": "17:20"
+    },
+    {
+      "id": "M12",
+      "equipeA": "Equipe 7",
+      "equipeB": "Equipe 8",
+      "date": "18/06/2027",
+      "heure": "18:10"
+    },
+    {
+      "id": "M13",
+      "equipeA": "Equipe 9",
+      "equipeB": "Equipe 10",
+      "date": "18/06/2027",
+      "heure": "19:00"
+    },
+    {
+      "id": "M14",
+      "equipeA": "Equipe 9",
+      "equipeB": "Equipe 11",
+      "date": "18/06/2027",
+      "heure": "19:50"
+    },
+    {
+      "id": "M15",
+      "equipeA": "Equipe 9",
+      "equipeB": "Equipe 12",
+      "date": "18/06/2027",
+      "heure": "20:40"
+    },
+    {
+      "id": "M16",
+      "equipeA": "Equipe 10",
+      "equipeB": "Equipe 11",
+      "date": "18/06/2027",
+      "heure": "21:30"
+    },
+    {
+      "id": "M17",
+      "equipeA": "Equipe 10",
+      "equipeB": "Equipe 12",
+      "date": "18/06/2027",
+      "heure": "22:20"
+    },
+    {
+      "id": "M18",
+      "equipeA": "Equipe 11",
+      "equipeB": "Equipe 12",
+      "date": "18/06/2027",
+      "heure": "23:10"
+    },
+    {
+      "id": "M19",
+      "equipeA": "Equipe 13",
+      "equipeB": "Equipe 14",
+      "date": "18/06/2027",
+      "heure": "00:00"
+    },
+    {
+      "id": "M20",
+      "equipeA": "Equipe 13",
+      "equipeB": "Equipe 15",
+      "date": "18/06/2027",
+      "heure": "00:50"
+    },
+    {
+      "id": "M21",
+      "equipeA": "Equipe 13",
+      "equipeB": "Equipe 16",
+      "date": "18/06/2027",
+      "heure": "01:40"
+    },
+    {
+      "id": "M22",
+      "equipeA": "Equipe 14",
+      "equipeB": "Equipe 15",
+      "date": "18/06/2027",
+      "heure": "02:30"
+    },
+    {
+      "id": "M23",
+      "equipeA": "Equipe 14",
+      "equipeB": "Equipe 16",
+      "date": "18/06/2027",
+      "heure": "03:20"
+    },
+    {
+      "id": "M24",
+      "equipeA": "Equipe 15",
+      "equipeB": "Equipe 16",
+      "date": "18/06/2027",
+      "heure": "04:10"
+    }
+  ]
+}
