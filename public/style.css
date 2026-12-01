@@ -97,6 +97,7 @@ nav a:hover { color: #ffe0a2; }
 .hero p { font-size: clamp(1rem, 2vw, 1.25rem); }
 .hero .dates { color: var(--gold); font-weight: 750; font-size: clamp(1.15rem, 2.7vw, 1.9rem); }
 .dates span { white-space: nowrap; }
+.dates a { text-underline-offset: .18em; }
 .hero .button { margin-top: 1.25rem; }
 
 .content {
@@ -109,7 +110,7 @@ nav a:hover { color: #ffe0a2; }
   padding-bottom: 3rem;
 }
 
-.champions {
+.champions, .venue {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -120,9 +121,12 @@ nav a:hover { color: #ffe0a2; }
   background: var(--panel);
 }
 
-.champions-photo { display: block; width: 100%; height: auto; }
-.champions-content { padding: clamp(1.25rem, 5vw, 4rem); }
-.champions h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); }
+.venue { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.venue p { margin: .5rem 0 0; }
+
+.champions-photo, .venue-photo { display: block; width: 100%; height: auto; }
+.champions-content, .venue-content { padding: clamp(1.25rem, 5vw, 4rem); }
+.champions h2, .venue h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); }
 
 .tournament {
   display: grid;
@@ -226,5 +230,5 @@ iframe {
 }
 
 @media (max-width: 34rem) {
-  .champions { grid-template-columns: 1fr; }
+  .champions, .venue { grid-template-columns: 1fr; }
 }
