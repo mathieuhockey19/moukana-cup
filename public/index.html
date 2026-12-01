@@ -11,36 +11,81 @@
   </head>
   <body>
     <header class="topbar">
-      <a href="#accueil" aria-label="Moukana Cup, accueil">
-        <img class="monogram" src="./assets/logo-equipe.webp" alt="" />
+      <a class="home-link" href="#accueil" aria-label="Moukana Cup, accueil">
+        <img class="monogram" src="./assets/logo-equipe.webp" width="48" height="48" alt="" />
       </a>
-      <nav aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a>
-        <a href="#inscription">Inscription</a>
+      <button class="menu-button" id="menu-button" type="button"
+        aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="#inscription">Inscriptions</a>
+        <a href="#resultats">Résultats</a>
+        <a href="#calendrier">Calendrier</a>
+        <a href="#classement">Classement</a>
         <a href="#live">Live</a>
         <a href="#archives">Archives</a>
+        <a href="#admin">Admin</a>
       </nav>
     </header>
 
     <main>
-      <section id="accueil" class="hero" aria-label="Moukana Cup 2027">
-        <img class="logo" src="./assets/logo.webp" alt="Moukana Cup" />
-        <p>Tournoi de roller hockey</p>
-        <p class="dates">18–20 juin 2027 · Ris-Orangis</p>
-        <a class="button" href="#inscription">Inscrire une équipe</a>
+      <section id="accueil" class="hero" aria-labelledby="titre">
+        <div class="hero-photo">
+          <img src="./assets/moukana-action.webp" width="5120" height="3415"
+            alt="Un joueur de roller hockey en action sur le terrain" fetchpriority="high" />
+        </div>
+        <div class="hero-content">
+          <h1 id="titre">
+            <img class="logo" src="./assets/logo.webp" width="1028" height="386" alt="Moukana Cup 2027" />
+          </h1>
+          <p>Tournoi de roller hockey</p>
+          <p class="dates">18–20 juin 2027 <span>· Ris-Orangis</span></p>
+          <a class="button" href="#inscription">Inscrire une équipe</a>
+        </div>
       </section>
-      <section id="inscription" class="panel">
-        <h2>Inscription</h2>
-        <div id="inscription-contenu"></div>
-      </section>
-      <section id="live" class="panel">
-        <h2>Live</h2>
-        <div id="live-contenu"></div>
-      </section>
-      <section id="archives" class="panel">
-        <h2>Archives</h2>
-        <div id="archives-contenu" aria-live="polite"></div>
-      </section>
+
+      <div class="content">
+        <section class="champions" aria-labelledby="titre-champions">
+          <img class="champions-photo" src="./assets/champions-2026.webp" width="1201" height="1201"
+            alt="L’équipe Kurva pose avec le trophée de la Moukana Cup 2026" loading="lazy" />
+          <div class="champions-content">
+            <h2 id="titre-champions">Kurva, champions 2026</h2>
+            <a class="archives-link" href="#archives">Voir les archives <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <div class="tournament">
+          <section id="inscription" class="panel">
+            <h2>Inscriptions</h2>
+            <div id="inscription-contenu">Les inscriptions ouvriront prochainement.</div>
+          </section>
+          <section id="resultats" class="panel">
+            <h2>Resultats</h2>
+            <p>Les résultats seront publiés pendant le tournoi.</p>
+          </section>
+          <section id="calendrier" class="panel">
+            <h2>Calendrier</h2>
+            <p>Le calendrier des matchs est en préparation.</p>
+          </section>
+          <section id="classement" class="panel">
+            <h2>Classement</h2>
+            <p>Le classement sera disponible après les premiers matchs.</p>
+          </section>
+          <section id="live" class="panel">
+            <h2>Live</h2>
+            <div id="live-contenu">Le lecteur sera disponible à l’ouverture du direct.</div>
+          </section>
+        </div>
+        <img class="portrait" src="./assets/moukana-portrait.webp" width="2025" height="3078"
+          alt="Portrait d’un joueur en maillot Moukana" loading="lazy" />
+        <section id="archives" class="menu-section">
+          <h2>Archives</h2>
+          <div id="archives-contenu" aria-live="polite">Les archives seront disponibles prochainement.</div>
+        </section>
+        <section id="admin" class="menu-section">
+          <h2>Admin</h2>
+          <p>Espace organisateur en préparation.</p>
+        </section>
+      </div>
     </main>
 
     <script type="module" src="./main.js"></script>
