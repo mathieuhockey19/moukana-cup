@@ -8,19 +8,14 @@
   <link rel="icon" type="image/webp" href="./assets/logo-equipe.webp">
   <link rel="stylesheet" href="./style.css">
   <style>
-    .registration { width: min(52rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
-    .registration-header, .registration-title, .language-switch { display: flex; align-items: center; gap: .75rem; }
-    .registration-header, .registration-title { justify-content: space-between; flex-wrap: wrap; }
+    .registration-title, .language-switch { display: flex; align-items: center; gap: .75rem; }
+    .registration-title { justify-content: space-between; flex-wrap: wrap; }
     .registration-title h1 { margin: 0; color: var(--gold); }
     .registration .panel { margin-block: 1rem; }
     #registration-rules { font-family: system-ui, sans-serif; font-weight: 750; }
     .rules-copy h3 { margin: 1rem 0 .25rem; color: var(--gold); }
     .rules-copy ul { margin: 0; padding-inline-start: 1.25rem; }
     .rules-copy li + li { margin-top: .35rem; }
-    .rules-copy table { width: 100%; margin-top: 1rem; border-collapse: collapse; }
-    .rules-copy caption { text-align: start; font-size: 1.17em; font-weight: 700; color: var(--gold); }
-    .rules-copy th, .rules-copy td { padding: .45rem .65rem; border-bottom: 1px solid var(--border); text-align: start; }
-    .rules-copy tbody th { font-weight: 400; }
     .registration fieldset { min-width: 0; border: 0; margin: 1rem 0; padding: 0; }
     .registration legend { font-weight: 750; margin-bottom: .5rem; }
     .registration-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
@@ -32,127 +27,164 @@
     .registration button:disabled { opacity: .6; cursor: default; }
     .language-switch button, .secondary { color: inherit; background: var(--night); border: 1px solid var(--border); border-radius: .35rem; padding: .45rem .7rem; }
     .language-switch button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
-    .player { padding: .75rem 0; border-top: 1px solid var(--border); }
-    .player .check, .player button { margin-top: .5rem; }
+    .player-table-scroll { overflow-x: auto; margin-bottom: .75rem; }
+    .player-table { width: 100%; min-width: 33rem; border-collapse: collapse; }
+    .player-table th, .player-table td { padding: .3rem; text-align: start; border-bottom: 1px solid var(--border); }
+    .player-table th { font-size: .9rem; }
+    .player-table .player-number { width: 5rem; }
+    .player-table td:nth-child(4), .player-table th:nth-child(4) { text-align: center; }
+    .player-table .secondary { white-space: nowrap; }
+    .registration .player-table input[data-player]:not([type="checkbox"]) { padding: .35rem .45rem; }
     .registration [hidden] { display: none; }
   </style>
 </head>
 <body>
-  <main class="registration">
-    <header class="registration-header">
-      <a href="./index.html#accueil" data-label="back"></a>
-      <div class="language-switch">
-        <button type="button" data-language="fr" aria-pressed="true" lang="fr"><span aria-hidden="true">🇫🇷</span> Français</button>
-        <button type="button" data-language="en" aria-pressed="false" lang="en"><span aria-hidden="true">🇬🇧</span> English</button>
+  <header class="topbar">
+    <a class="home-link" href="./index.html" aria-label="Moukana Cup, accueil">
+      <img class="monogram" src="./assets/logo-equipe.webp" width="48" height="48" alt="" />
+    </a>
+    <button class="menu-button" id="menu-button" type="button"
+      aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a href="./inscriptions.html" aria-current="page">Inscriptions</a>
+      <a href="./resultats.html">Résultats</a>
+      <a href="./calendrier.html">Calendrier</a>
+      <a href="./classement.html">Classement</a>
+      <a href="./live.html">Live</a>
+      <a href="./admin.html">Admin</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero hero--inner">
+      <div class="hero-photo">
+        <img src="./assets/moukana-action.webp" width="5120" height="3415"
+          alt="Un joueur de roller hockey en action sur le terrain" fetchpriority="high" />
       </div>
-    </header>
-    <div class="registration-title">
-      <h1 data-label="heading">Inscrire une équipe</h1>
-      <p>18–20 <span id="month">juin</span> 2027 · Ris-Orangis</p>
+      <div class="hero-content">
+        <img class="logo" src="./assets/logo.webp" width="1028" height="386" alt="Moukana Cup 2027" />
+        <p class="dates">18–20 <span id="month">juin</span> 2027 <span>· Ris-Orangis</span></p>
+      </div>
     </div>
-    <section class="panel" aria-labelledby="registration-rules">
-      <h2 id="registration-rules" data-label="rules">Règlement du tournoi</h2>
-      <div class="rules-copy" lang="fr">
-        <h3><span aria-hidden="true">📆</span> Dates</h3>
-        <p>Du vendredi <time datetime="2027-06-18">18 juin</time> au dimanche <time datetime="2027-06-20">20 juin 2027</time>.</p>
-        <h3><span aria-hidden="true">📍</span> Lieu et surface</h3>
-        <ul>
-          <li>Halle Jacki Trévisan à Ris-Orangis.</li>
-          <li>Le tournoi se joue sur un revêtement Stillmat.</li>
-        </ul>
-        <h3><span aria-hidden="true">🏒</span> Format des matchs</h3>
-        <ul>
-          <li>Au moins <strong>6 matchs par équipe</strong>.</li>
-          <li>Les matchs se jouent à <strong>4 contre 4</strong> et durent <strong>30 minutes</strong>, avec arrêt du chronomètre lors des interruptions de jeu.</li>
-          <li>Une pénalité entraîne <strong>2 minutes de supériorité numérique à 4 contre 3</strong>.</li>
-          <li>En cas d’égalité, séance de tirs au but avec <strong>3 tireurs par équipe</strong>, puis mort subite si l’égalité persiste.</li>
-        </ul>
-        <h3><span aria-hidden="true">🏆</span> Dotation</h3>
-        <ul>
-          <li><strong>2 500 €</strong> de cash prize.</li>
-        </ul>
-        <table>
-          <caption><span aria-hidden="true">📊</span> Barème des points</caption>
-          <thead><tr><th scope="col">Résultat</th><th scope="col">Points</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Victoire en temps réglementaire</th><td>3</td></tr>
-            <tr><th scope="row">Victoire aux tirs au but</th><td>2</td></tr>
-            <tr><th scope="row">Défaite aux tirs au but</th><td>1</td></tr>
-            <tr><th scope="row">Défaite en temps réglementaire</th><td>0</td></tr>
-          </tbody>
-        </table>
+    <div class="inner-layout">
+      <div class="registration">
+        <header class="registration-title">
+          <h1 data-label="heading">Inscrire une équipe</h1>
+          <div class="language-switch">
+            <button type="button" data-language="fr" aria-pressed="true" lang="fr"><span aria-hidden="true">🇫🇷</span> Français</button>
+            <button type="button" data-language="en" aria-pressed="false" lang="en"><span aria-hidden="true">🇬🇧</span> English</button>
+          </div>
+        </header>
+        <section class="panel" aria-labelledby="registration-rules">
+          <h2 id="registration-rules" data-label="rules">Règlement du tournoi</h2>
+          <div class="rules-copy" lang="fr">
+            <h3><span aria-hidden="true">📆</span> Dates</h3>
+            <p>Du vendredi <time datetime="2027-06-18">18 juin</time> au dimanche <time datetime="2027-06-20">20 juin 2027</time>.</p>
+            <h3><span aria-hidden="true">📍</span> Lieu et surface</h3>
+            <ul>
+              <li>Halle Jacki Trévisan à Ris-Orangis.</li>
+              <li>Le tournoi se joue sur un revêtement Stillmat.</li>
+            </ul>
+            <h3><span aria-hidden="true">🧳</span> Venir au tournoi</h3>
+            <ul>
+              <li><strong>Aéroports</strong> · Paris-Orly (ORY) et Paris-Charles de Gaulle (CDG).</li>
+              <li><strong>Train</strong> · Gares de Paris.</li>
+            </ul>
+            <h3><span aria-hidden="true">🏒</span> Format des matchs</h3>
+            <ul>
+              <li>Au moins <strong>6 matchs par équipe</strong>.</li>
+              <li>Les matchs se jouent à <strong>4 contre 4</strong> et durent <strong>30 minutes</strong>, avec arrêt de jeu.</li>
+              <li>Une pénalité entraîne <strong>2 minutes de supériorité numérique</strong>.</li>
+              <li>En cas d’égalité, séance de tirs au but avec <strong>3 tireurs par équipe</strong>, puis mort subite si l’égalité persiste.</li>
+            </ul>
+            <h3><span aria-hidden="true">🏆</span> Cashprize</h3>
+            <ul>
+              <li><strong>2 500 €</strong> de cashprize.</li>
+            </ul>
+          </div>
+          <div class="rules-copy" lang="en" hidden>
+            <h3><span aria-hidden="true">📆</span> Dates</h3>
+            <p>From Friday, <time datetime="2027-06-18">June 18</time> to Sunday, <time datetime="2027-06-20">June 20, 2027</time>.</p>
+            <h3><span aria-hidden="true">📍</span> Venue and playing surface</h3>
+            <ul>
+              <li>Halle Jacki Trévisan in Ris-Orangis.</li>
+              <li>The tournament is played on a Stillmat surface.</li>
+            </ul>
+            <h3><span aria-hidden="true">🧳</span> Getting here</h3>
+            <ul>
+              <li><strong>Airports</strong> · Paris Orly (ORY) and Paris Charles de Gaulle (CDG).</li>
+              <li><strong>By train</strong> · Paris railway stations.</li>
+            </ul>
+            <h3><span aria-hidden="true">🏒</span> Match format</h3>
+            <ul>
+              <li>At least <strong>6 games per team</strong>.</li>
+              <li>Games are played <strong>4-on-4</strong> and last <strong>30 minutes</strong>, with stoppages in play.</li>
+              <li>A penalty results in a <strong>2-minute power play</strong>.</li>
+              <li>Tied games go to a shootout with <strong>3 shooters per team</strong>, followed by sudden death if still tied.</li>
+            </ul>
+            <h3><span aria-hidden="true">🏆</span> Cash prize</h3>
+            <ul>
+              <li><strong>€2,500</strong> in prize money.</li>
+            </ul>
+          </div>
+          <p id="rules-status" hidden></p>
+          <a id="rules-link" data-label="review" target="_blank" rel="noopener" hidden></a>
+        </section>
+        <noscript>Active JavaScript pour afficher le formulaire. Enable JavaScript to display the form.</noscript>
+        <form class="panel" id="registration-form" method="post" hidden>
+          <input type="hidden" name="langue" id="registration-language" value="fr">
+          <input type="hidden" name="version_reglement" id="rules-version">
+          <input type="hidden" name="joueurs" id="roster-data">
+          <label><span data-label="team"></span><input name="equipe" maxlength="100" required></label>
+          <fieldset>
+            <legend data-label="contact"></legend>
+            <div class="registration-grid">
+              <label><span data-label="first"></span><input name="referent_prenom" autocomplete="given-name" maxlength="80" required></label>
+              <label><span data-label="last"></span><input name="referent_nom" autocomplete="family-name" maxlength="80" required></label>
+              <label><span data-label="email"></span><input name="referent_email" type="email" autocomplete="email" maxlength="254" required></label>
+              <label><span data-label="phone"></span><input name="referent_telephone" type="tel" autocomplete="tel" maxlength="40" required></label>
+            </div>
+          </fieldset>
+          <label class="check"><input type="checkbox" id="roster-toggle" aria-controls="registration-roster"><span data-label="enable"></span></label>
+          <fieldset id="registration-roster" hidden disabled>
+            <legend id="roster-title" data-label="roster"></legend>
+            <div class="player-table-scroll">
+              <table class="player-table" aria-labelledby="roster-title">
+                <thead>
+                  <tr>
+                    <th scope="col" data-label="first"></th>
+                    <th scope="col" data-label="last"></th>
+                    <th scope="col" class="player-number" data-label="number"></th>
+                    <th scope="col" data-label="goalie"></th>
+                    <th scope="col" data-label="actions"></th>
+                  </tr>
+                </thead>
+                <tbody id="player-list"></tbody>
+              </table>
+            </div>
+            <button class="secondary" type="button" id="add-player" data-label="add"></button>
+          </fieldset>
+          <p data-label="privacy"></p>
+          <label class="check"><input type="checkbox" name="accord_reglement" value="oui" required><span data-label="terms"></span></label>
+          <p id="registration-status" role="status" data-label="setup"></p>
+          <button class="button" type="submit" id="registration-submit" data-label="submit" disabled></button>
+        </form>
       </div>
-      <div class="rules-copy" lang="en" hidden>
-        <h3><span aria-hidden="true">📆</span> Dates</h3>
-        <p>From Friday, <time datetime="2027-06-18">June 18</time> to Sunday, <time datetime="2027-06-20">June 20, 2027</time>.</p>
-        <h3><span aria-hidden="true">📍</span> Venue and playing surface</h3>
-        <ul>
-          <li>Halle Jacki Trévisan in Ris-Orangis.</li>
-          <li>The tournament is played on a Stillmat surface.</li>
-        </ul>
-        <h3><span aria-hidden="true">🏒</span> Match format</h3>
-        <ul>
-          <li>At least <strong>6 games per team</strong>.</li>
-          <li>Games are played <strong>4-on-4</strong> and last <strong>30 minutes</strong>, with the clock stopped during stoppages in play.</li>
-          <li>A penalty results in a <strong>2-minute 4-on-3 power play</strong>.</li>
-          <li>Tied games go to a shootout with <strong>3 shooters per team</strong>, followed by sudden death if still tied.</li>
-        </ul>
-        <h3><span aria-hidden="true">🏆</span> Prize money</h3>
-        <ul>
-          <li><strong>€2,500</strong> in prize money.</li>
-        </ul>
-        <table>
-          <caption><span aria-hidden="true">📊</span> Scoring system</caption>
-          <thead><tr><th scope="col">Result</th><th scope="col">Points</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Regulation win</th><td>3</td></tr>
-            <tr><th scope="row">Shootout win</th><td>2</td></tr>
-            <tr><th scope="row">Shootout loss</th><td>1</td></tr>
-            <tr><th scope="row">Regulation loss</th><td>0</td></tr>
-          </tbody>
-        </table>
+      <div class="inner-portrait">
+        <img class="portrait" src="./assets/moukana-portrait.webp" width="2025" height="3078"
+          alt="Portrait d’un joueur en maillot Moukana" loading="lazy" />
       </div>
-      <p id="rules-status" hidden></p>
-      <a id="rules-link" data-label="review" target="_blank" rel="noopener" hidden></a>
-    </section>
-    <noscript>Active JavaScript pour afficher le formulaire. Enable JavaScript to display the form.</noscript>
-    <form class="panel" id="registration-form" method="post" hidden>
-      <input type="hidden" name="langue" id="registration-language" value="fr">
-      <input type="hidden" name="version_reglement" id="rules-version">
-      <input type="hidden" name="joueurs" id="roster-data">
-      <label><span data-label="team"></span><input name="equipe" maxlength="100" required></label>
-      <fieldset>
-        <legend data-label="contact"></legend>
-        <div class="registration-grid">
-          <label><span data-label="first"></span><input name="referent_prenom" autocomplete="given-name" maxlength="80" required></label>
-          <label><span data-label="last"></span><input name="referent_nom" autocomplete="family-name" maxlength="80" required></label>
-          <label><span data-label="email"></span><input name="referent_email" type="email" autocomplete="email" maxlength="254" required></label>
-          <label><span data-label="phone"></span><input name="referent_telephone" type="tel" autocomplete="tel" maxlength="40" required></label>
-        </div>
-      </fieldset>
-      <label class="check"><input type="checkbox" id="roster-toggle" aria-controls="registration-roster"><span data-label="enable"></span></label>
-      <fieldset id="registration-roster" hidden disabled>
-        <legend data-label="roster"></legend>
-        <div id="player-list"></div>
-        <button class="secondary" type="button" id="add-player" data-label="add"></button>
-      </fieldset>
-      <p data-label="privacy"></p>
-      <label class="check"><input type="checkbox" name="accord_reglement" value="oui" required><span data-label="terms"></span></label>
-      <p id="registration-status" role="status" data-label="setup"></p>
-      <button class="button" type="submit" id="registration-submit" data-label="submit" disabled></button>
-    </form>
+    </div>
   </main>
   <template id="player-template">
-    <div class="player">
-      <div class="registration-grid">
-        <label><span data-label="first"></span><input data-player="prenom" maxlength="80" required></label>
-        <label><span data-label="last"></span><input data-player="nom" maxlength="80" required></label>
-        <label><span data-label="number"></span><input data-player="numero" inputmode="numeric" pattern="[0-9]{1,3}" required></label>
-      </div>
-      <label class="check"><input type="checkbox" data-player="gardien"><span data-label="goalie"></span></label>
-      <button class="secondary" type="button" data-remove-player data-label="remove"></button>
-    </div>
+    <tr>
+      <td><input data-player="prenom" data-accessible-label="first" maxlength="80" required></td>
+      <td><input data-player="nom" data-accessible-label="last" maxlength="80" required></td>
+      <td><input data-player="numero" data-accessible-label="number" inputmode="numeric" pattern="[0-9]{1,3}" required></td>
+      <td><input type="checkbox" data-player="gardien" data-accessible-label="goalie"></td>
+      <td><button class="secondary" type="button" data-remove-player data-label="remove" data-accessible-label="removePlayer"></button></td>
+    </tr>
   </template>
+  <script type="module" src="./main.js"></script>
   <script>
     const config = {
       endpoint: '',
@@ -162,7 +194,6 @@
     const translations = {
   "fr": {
     "heading": "Inscrire une équipe",
-    "back": "Retour à l’accueil",
     "rules": "Règlement du tournoi",
     "open": "Lis le règlement avant de remplir le formulaire.",
     "team": "Nom de l’équipe",
@@ -174,7 +205,9 @@
     "enable": "Ajouter la liste des joueurs (facultatif)",
     "roster": "Liste des joueurs",
     "add": "Ajouter un joueur",
-    "remove": "Retirer ce joueur",
+    "actions": "Actions",
+    "remove": "Retirer",
+    "removePlayer": "Retirer ce joueur",
     "number": "N° de maillot",
     "goalie": "Gardien de but",
     "terms": "J’accepte le règlement du tournoi et je comprends que l’inscription de l’équipe sera confirmée après réception du paiement de 500 € et validation par l’organisation.",
@@ -185,7 +218,6 @@
   },
   "en": {
     "heading": "Register a team",
-    "back": "Back to home",
     "rules": "Tournament rules",
     "open": "Read the rules before filling in the form.",
     "team": "Team name",
@@ -197,7 +229,9 @@
     "enable": "Add the player roster (optional)",
     "roster": "Player roster",
     "add": "Add a player",
-    "remove": "Remove this player",
+    "actions": "Actions",
+    "remove": "Remove",
+    "removePlayer": "Remove this player",
     "number": "Jersey number",
     "goalie": "Goalkeeper",
     "terms": "I accept the tournament rules and understand that the team’s registration will be confirmed once the €500 fee has been received and the organisers have approved the application.",
@@ -221,6 +255,9 @@
     function translate(root) {
       root.querySelectorAll('[data-label]').forEach((item) => {
         item.textContent = translations[language][item.dataset.label];
+      });
+      root.querySelectorAll('[data-accessible-label]').forEach((item) => {
+        item.setAttribute('aria-label', translations[language][item.dataset.accessibleLabel]);
       });
     }
 
