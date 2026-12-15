@@ -142,15 +142,20 @@ nav a:hover { color: #ffe0a2; }
   color: var(--muted);
 }
 
-.panel p, .menu-section p { margin: 0; }
+.panel p { margin: 0; }
 
-.menu-section {
-  display: none;
-  grid-column: 1 / -1;
-  color: var(--muted);
+.tournament-page {
+  width: min(52rem, calc(100% - var(--gutter) * 2));
+  margin: clamp(2rem, 8vw, 5rem) auto;
 }
 
-.menu-section:target { display: block; }
+.tournament-page h1 {
+  margin: 0 0 .75rem;
+  font: clamp(2rem, 6vw, 3.25rem)/1.15 EDO, system-ui, sans-serif;
+  color: var(--gold);
+}
+
+nav a[aria-current="page"] { color: var(--gold); }
 .portrait { display: block; width: 100%; height: auto; border-radius: .75rem; }
 
 @media (width > 52rem) {

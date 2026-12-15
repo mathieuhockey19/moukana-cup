@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101622">
+    <title>Live · Moukana Cup 2027</title>
+    <link rel="icon" type="image/webp" href="./assets/logo-equipe.webp">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="home-link" href="./index.html" aria-label="Moukana Cup, accueil">
+        <img class="monogram" src="./assets/logo-equipe.webp" width="48" height="48" alt="" />
+      </a>
+      <button class="menu-button" id="menu-button" type="button"
+        aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="./inscriptions.html">Inscriptions</a>
+        <a href="./resultats.html">Résultats</a>
+        <a href="./calendrier.html">Calendrier</a>
+        <a href="./classement.html">Classement</a>
+        <a href="./live.html" aria-current="page">Live</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+    </header>
+
+    <main class="tournament-page panel">
+      <h1>Live</h1>
+      <p id="live-status">Cette page sera disponible pendant le tournoi.</p>
+      <div id="live-contenu"></div>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

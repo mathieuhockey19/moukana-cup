@@ -13,16 +13,15 @@ function ajouterLien(zone, texte, url) {
 const live = document.querySelector('#live-contenu');
 const video = config.videoYouTube.trim();
 
-if (/^[\w-]{11}$/.test(video)) {
+if (live && /^[\w-]{11}$/.test(video)) {
+  document.querySelector('#live-status').hidden = true;
   const lecteur = document.createElement('iframe');
   lecteur.src = `https://www.youtube-nocookie.com/embed/${video}`;
-  lecteur.title = 'MouKANA Cup en direct sur YouTube';
+  lecteur.title = 'Moukana Cup en direct sur YouTube';
   lecteur.allowFullscreen = true;
   lecteur.loading = 'lazy';
   live.append(lecteur);
   ajouterLien(live, 'Ouvrir sur YouTube', `https://www.youtube.com/watch?v=${video}`);
-} else {
-  live.textContent = 'Le lecteur sera disponible à l’ouverture du direct.';
 }
 
 const menuButton = document.querySelector('#menu-button');

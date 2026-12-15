@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101622">
   <title>Inscriptions · Moukana Cup 2027</title>
+  <link rel="icon" type="image/webp" href="./assets/logo-equipe.webp">
   <link rel="stylesheet" href="./style.css">
   <style>
     .registration { width: min(52rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
@@ -12,6 +13,13 @@
     .registration-header, .registration-title { justify-content: space-between; flex-wrap: wrap; }
     .registration-title h1 { margin: 0; color: var(--gold); }
     .registration .panel { margin-block: 1rem; }
+    .rules-copy h3 { margin: 1rem 0 .25rem; color: var(--gold); }
+    .rules-copy ul { margin: 0; padding-inline-start: 1.25rem; }
+    .rules-copy li + li { margin-top: .35rem; }
+    .rules-copy table { width: 100%; margin-top: 1rem; border-collapse: collapse; }
+    .rules-copy caption { text-align: start; font-size: 1.17em; font-weight: 700; color: var(--gold); }
+    .rules-copy th, .rules-copy td { padding: .45rem .65rem; border-bottom: 1px solid var(--border); text-align: start; }
+    .rules-copy tbody th { font-weight: 400; }
     .registration fieldset { min-width: 0; border: 0; margin: 1rem 0; padding: 0; }
     .registration legend { font-weight: 750; margin-bottom: .5rem; }
     .registration-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
@@ -43,7 +51,63 @@
     </div>
     <section class="panel" aria-labelledby="registration-rules">
       <h2 id="registration-rules" data-label="rules">Règlement du tournoi</h2>
-      <p id="rules-status">Le règlement 2027 est en cours de finalisation.</p>
+      <div class="rules-copy" lang="fr">
+        <h3><span aria-hidden="true">📍</span> Lieu et surface</h3>
+        <ul>
+          <li>Halle Jacki Trévisan à Ris-Orangis.</li>
+          <li>Le tournoi se joue sur un revêtement Stillmat.</li>
+        </ul>
+        <h3><span aria-hidden="true">🏒</span> Format des matchs</h3>
+        <ul>
+          <li>Au moins <strong>6 matchs par équipe</strong>.</li>
+          <li>Les matchs se jouent à <strong>4 contre 4</strong> et durent <strong>30 minutes</strong>, avec arrêt du chronomètre lors des interruptions de jeu.</li>
+          <li>Une pénalité entraîne <strong>2 minutes de supériorité numérique à 4 contre 3</strong>.</li>
+          <li>En cas d’égalité, séance de tirs au but avec <strong>3 tireurs par équipe</strong>, puis mort subite si l’égalité persiste.</li>
+        </ul>
+        <h3><span aria-hidden="true">🏆</span> Dotation</h3>
+        <ul>
+          <li><strong>2 500 €</strong> de cash prize.</li>
+        </ul>
+        <table>
+          <caption><span aria-hidden="true">📊</span> Barème des points</caption>
+          <thead><tr><th scope="col">Résultat</th><th scope="col">Points</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Victoire en temps réglementaire</th><td>3</td></tr>
+            <tr><th scope="row">Victoire aux tirs au but</th><td>2</td></tr>
+            <tr><th scope="row">Défaite aux tirs au but</th><td>1</td></tr>
+            <tr><th scope="row">Défaite en temps réglementaire</th><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rules-copy" lang="en" hidden>
+        <h3><span aria-hidden="true">📍</span> Venue and playing surface</h3>
+        <ul>
+          <li>Halle Jacki Trévisan in Ris-Orangis.</li>
+          <li>The tournament is played on a Stillmat surface.</li>
+        </ul>
+        <h3><span aria-hidden="true">🏒</span> Match format</h3>
+        <ul>
+          <li>At least <strong>6 games per team</strong>.</li>
+          <li>Games are played <strong>4-on-4</strong> and last <strong>30 minutes</strong>, with the clock stopped during stoppages in play.</li>
+          <li>A penalty results in a <strong>2-minute 4-on-3 power play</strong>.</li>
+          <li>Tied games go to a shootout with <strong>3 shooters per team</strong>, followed by sudden death if still tied.</li>
+        </ul>
+        <h3><span aria-hidden="true">🏆</span> Prize money</h3>
+        <ul>
+          <li><strong>€2,500</strong> in prize money.</li>
+        </ul>
+        <table>
+          <caption><span aria-hidden="true">📊</span> Scoring system</caption>
+          <thead><tr><th scope="col">Result</th><th scope="col">Points</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Regulation win</th><td>3</td></tr>
+            <tr><th scope="row">Shootout win</th><td>2</td></tr>
+            <tr><th scope="row">Shootout loss</th><td>1</td></tr>
+            <tr><th scope="row">Regulation loss</th><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="rules-status" hidden></p>
       <a id="rules-link" data-label="review" target="_blank" rel="noopener" hidden></a>
     </section>
     <noscript>Active JavaScript pour afficher le formulaire. Enable JavaScript to display the form.</noscript>
@@ -95,7 +159,6 @@
     "heading": "Inscrire une équipe",
     "back": "Retour à l’accueil",
     "rules": "Règlement du tournoi",
-    "pending": "Le règlement 2027 est en cours de finalisation. Les inscriptions ouvriront après sa publication.",
     "open": "Lis le règlement avant de remplir le formulaire.",
     "team": "Nom de l’équipe",
     "contact": "Personne référente",
@@ -119,7 +182,6 @@
     "heading": "Register a team",
     "back": "Back to home",
     "rules": "Tournament rules",
-    "pending": "The 2027 rules are being finalised. Registration will open once they are published.",
     "open": "Read the rules before filling in the form.",
     "team": "Team name",
     "contact": "Team contact",
@@ -167,11 +229,15 @@
         button.setAttribute('aria-pressed', String(button.dataset.language === language));
       });
       translate(document);
+      document.querySelectorAll('.rules-copy').forEach((rules) => {
+        rules.hidden = rules.lang !== language;
+      });
       const rulesUrl = config.rules[language];
+      document.querySelector('#rules-status').hidden = !rulesUrl;
       rulesLink.hidden = !rulesUrl;
       if (rulesUrl) rulesLink.href = rulesUrl;
       document.querySelector('#rules-status').textContent =
-        translations[language][rulesUrl ? 'open' : 'pending'];
+        rulesUrl ? translations[language].open : '';
     }
 
     function addPlayer(focus = true) {
