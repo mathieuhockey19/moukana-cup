@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101622">
+  <title>Inscriptions · Moukana Cup 2027</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .registration { width: min(52rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+    .registration-header, .registration-title, .language-switch { display: flex; align-items: center; gap: .75rem; }
+    .registration-header, .registration-title { justify-content: space-between; flex-wrap: wrap; }
+    .registration-title h1 { margin: 0; color: var(--gold); }
+    .registration .panel { margin-block: 1rem; }
+    .registration fieldset { min-width: 0; border: 0; margin: 1rem 0; padding: 0; }
+    .registration legend { font-weight: 750; margin-bottom: .5rem; }
+    .registration-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
+    .registration label { display: grid; gap: .25rem; }
+    .registration label.check { display: flex; align-items: flex-start; gap: .65rem; }
+    .registration input[type="checkbox"] { accent-color: var(--gold); margin-top: .35rem; flex-shrink: 0; }
+    .registration input:not([type="checkbox"]):not([type="hidden"]) { width: 100%; padding: .6rem; color: inherit; background: var(--night); border: 1px solid var(--border); border-radius: .35rem; font: inherit; }
+    .registration button { font: inherit; cursor: pointer; }
+    .registration button:disabled { opacity: .6; cursor: default; }
+    .language-switch button, .secondary { color: inherit; background: var(--night); border: 1px solid var(--border); border-radius: .35rem; padding: .45rem .7rem; }
+    .language-switch button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+    .player { padding: .75rem 0; border-top: 1px solid var(--border); }
+    .player .check, .player button { margin-top: .5rem; }
+    .registration [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main class="registration">
+    <header class="registration-header">
+      <a href="./index.html#accueil" data-label="back"></a>
+      <div class="language-switch">
+        <button type="button" data-language="fr" aria-pressed="true" lang="fr"><span aria-hidden="true">🇫🇷</span> Français</button>
+        <button type="button" data-language="en" aria-pressed="false" lang="en"><span aria-hidden="true">🇬🇧</span> English</button>
+      </div>
+    </header>
+    <div class="registration-title">
+      <h1 data-label="heading">Inscrire une équipe</h1>
+      <p>18–20 <span id="month">juin</span> 2027 · Ris-Orangis</p>
+    </div>
+    <section class="panel" aria-labelledby="registration-rules">
+      <h2 id="registration-rules" data-label="rules">Règlement du tournoi</h2>
+      <p id="rules-status">Le règlement 2027 est en cours de finalisation.</p>
+      <a id="rules-link" data-label="review" target="_blank" rel="noopener" hidden></a>
+    </section>
+    <noscript>Active JavaScript pour afficher le formulaire. Enable JavaScript to display the form.</noscript>
+    <form class="panel" id="registration-form" method="post" hidden>
+      <input type="hidden" name="langue" id="registration-language" value="fr">
+      <input type="hidden" name="version_reglement" id="rules-version">
+      <input type="hidden" name="joueurs" id="roster-data">
+      <label><span data-label="team"></span><input name="equipe" maxlength="100" required></label>
+      <fieldset>
+        <legend data-label="contact"></legend>
+        <div class="registration-grid">
+          <label><span data-label="first"></span><input name="referent_prenom" autocomplete="given-name" maxlength="80" required></label>
+          <label><span data-label="last"></span><input name="referent_nom" autocomplete="family-name" maxlength="80" required></label>
+          <label><span data-label="email"></span><input name="referent_email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label><span data-label="phone"></span><input name="referent_telephone" type="tel" autocomplete="tel" maxlength="40" required></label>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="roster-toggle" aria-controls="registration-roster"><span data-label="enable"></span></label>
+      <fieldset id="registration-roster" hidden disabled>
+        <legend data-label="roster"></legend>
+        <div id="player-list"></div>
+        <button class="secondary" type="button" id="add-player" data-label="add"></button>
+      </fieldset>
+      <p data-label="privacy"></p>
+      <label class="check"><input type="checkbox" name="accord_reglement" value="oui" required><span data-label="terms"></span></label>
+      <p id="registration-status" role="status" data-label="setup"></p>
+      <button class="button" type="submit" id="registration-submit" data-label="submit" disabled></button>
+    </form>
+  </main>
+  <template id="player-template">
+    <div class="player">
+      <div class="registration-grid">
+        <label><span data-label="first"></span><input data-player="prenom" maxlength="80" required></label>
+        <label><span data-label="last"></span><input data-player="nom" maxlength="80" required></label>
+        <label><span data-label="number"></span><input data-player="numero" inputmode="numeric" pattern="[0-9]{1,3}" required></label>
+      </div>
+      <label class="check"><input type="checkbox" data-player="gardien"><span data-label="goalie"></span></label>
+      <button class="secondary" type="button" data-remove-player data-label="remove"></button>
+    </div>
+  </template>
+  <script>
+    const config = {
+      endpoint: '',
+      rulesVersion: '',
+      rules: { fr: '', en: '' }
+    };
+    const translations = {
+  "fr": {
+    "heading": "Inscrire une équipe",
+    "back": "Retour à l’accueil",
+    "rules": "Règlement du tournoi",
+    "pending": "Le règlement 2027 est en cours de finalisation. Les inscriptions ouvriront après sa publication.",
+    "open": "Lis le règlement avant de remplir le formulaire.",
+    "team": "Nom de l’équipe",
+    "contact": "Personne référente",
+    "first": "Prénom",
+    "last": "Nom",
+    "email": "Adresse e-mail",
+    "phone": "Téléphone (avec indicatif)",
+    "enable": "Ajouter la liste des joueurs (facultatif)",
+    "roster": "Liste des joueurs",
+    "add": "Ajouter un joueur",
+    "remove": "Retirer ce joueur",
+    "number": "N° de maillot",
+    "goalie": "Gardien de but",
+    "terms": "J’accepte le règlement du tournoi et je comprends que l’inscription de l’équipe sera confirmée après réception du paiement de 500 € et validation par l’organisation.",
+    "submit": "Envoyer la demande",
+    "privacy": "Les coordonnées du référent sont destinées à l’organisation du tournoi.",
+    "setup": "L’envoi des demandes n’est pas encore ouvert.",
+    "review": "Lire le règlement 2027"
+  },
+  "en": {
+    "heading": "Register a team",
+    "back": "Back to home",
+    "rules": "Tournament rules",
+    "pending": "The 2027 rules are being finalised. Registration will open once they are published.",
+    "open": "Read the rules before filling in the form.",
+    "team": "Team name",
+    "contact": "Team contact",
+    "first": "First name",
+    "last": "Last name",
+    "email": "Email address",
+    "phone": "Phone number (including country code)",
+    "enable": "Add the player roster (optional)",
+    "roster": "Player roster",
+    "add": "Add a player",
+    "remove": "Remove this player",
+    "number": "Jersey number",
+    "goalie": "Goalkeeper",
+    "terms": "I accept the tournament rules and understand that the team’s registration will be confirmed once the €500 fee has been received and the organisers have approved the application.",
+    "submit": "Submit application",
+    "privacy": "The tournament organisers will use the team contact details to manage the application.",
+    "setup": "Applications are not open yet.",
+    "review": "Read the 2027 rules"
+  }
+};
+    const form = document.querySelector('#registration-form');
+    const toggle = document.querySelector('#roster-toggle');
+    const roster = document.querySelector('#registration-roster');
+    const players = document.querySelector('#player-list');
+    const addButton = document.querySelector('#add-player');
+    const template = document.querySelector('#player-template');
+    const rulesLink = document.querySelector('#rules-link');
+    const languageButtons = document.querySelectorAll('[data-language]');
+    const open = Boolean(config.endpoint && config.rulesVersion && config.rules.fr && config.rules.en);
+    let language = 'fr';
+
+    function translate(root) {
+      root.querySelectorAll('[data-label]').forEach((item) => {
+        item.textContent = translations[language][item.dataset.label];
+      });
+    }
+
+    function setLanguage(nextLanguage) {
+      language = nextLanguage;
+      document.documentElement.lang = language;
+      document.title = (language === 'fr' ? 'Inscriptions' : 'Registration') + ' · Moukana Cup 2027';
+      document.querySelector('#month').textContent = language === 'fr' ? 'juin' : 'June';
+      document.querySelector('#registration-language').value = language;
+      languageButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      });
+      translate(document);
+      const rulesUrl = config.rules[language];
+      rulesLink.hidden = !rulesUrl;
+      if (rulesUrl) rulesLink.href = rulesUrl;
+      document.querySelector('#rules-status').textContent =
+        translations[language][rulesUrl ? 'open' : 'pending'];
+    }
+
+    function addPlayer(focus = true) {
+      const row = template.content.firstElementChild.cloneNode(true);
+      translate(row);
+      const removeButton = row.querySelector('[data-remove-player]');
+      removeButton.addEventListener('click', () => {
+        row.remove();
+        if (!players.firstElementChild) {
+          toggle.checked = false;
+          syncRoster();
+          toggle.focus();
+        } else {
+          addButton.focus();
+        }
+      });
+      players.append(row);
+      if (focus) row.querySelector('input').focus();
+    }
+
+    function syncRoster() {
+      roster.hidden = !toggle.checked;
+      roster.disabled = !toggle.checked;
+      if (toggle.checked && !players.firstElementChild) addPlayer(false);
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener('click', () => setLanguage(button.dataset.language));
+    });
+    toggle.addEventListener('change', syncRoster);
+    addButton.addEventListener('click', () => addPlayer());
+
+    form.addEventListener('submit', (event) => {
+      if (!open) {
+        event.preventDefault();
+        return;
+      }
+      const lineup = toggle.checked ? Array.from(players.children, (row) => ({
+        prenom: row.querySelector('[data-player="prenom"]').value.trim(),
+        nom: row.querySelector('[data-player="nom"]').value.trim(),
+        numero: row.querySelector('[data-player="numero"]').value,
+        gardien: row.querySelector('[data-player="gardien"]').checked
+      })) : [];
+      document.querySelector('#roster-data').value = JSON.stringify(lineup);
+    });
+
+    if (open) form.action = config.endpoint;
+    document.querySelector('#rules-version').value = config.rulesVersion;
+    document.querySelector('#registration-submit').disabled = !open;
+    document.querySelector('#registration-status').hidden = open;
+    setLanguage(language);
+    syncRoster();
+    form.hidden = false;
+  </script>
+</body>
+</html>

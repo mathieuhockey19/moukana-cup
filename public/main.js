@@ -1,5 +1,4 @@
 const config = {
-  formulaireInscription: '',
   videoYouTube: '',
 };
 
@@ -9,13 +8,6 @@ function ajouterLien(zone, texte, url) {
   lien.textContent = texte;
   lien.className = 'button';
   zone.append(lien);
-}
-
-const inscription = document.querySelector('#inscription-contenu');
-if (config.formulaireInscription) {
-  ajouterLien(inscription, 'Ouvrir le formulaire', config.formulaireInscription);
-} else {
-  inscription.textContent = 'Les inscriptions ouvriront prochainement.';
 }
 
 const live = document.querySelector('#live-contenu');
