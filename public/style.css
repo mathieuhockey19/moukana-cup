@@ -144,29 +144,63 @@ nav a:hover { color: #ffe0a2; }
 
 .panel p { margin: 0; }
 
+.tournament-interior {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 4.5rem);
+  padding: clamp(2rem, 6vw, 4rem) 0 3rem;
+  background: var(--night);
+}
+
+.tournament-interior::before,
+.tournament-interior::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  width: 65%;
+  height: clamp(22rem, 58vw, 46rem);
+  pointer-events: none;
+  background-size: cover;
+}
+
+.tournament-interior::before {
+  left: 0;
+  background-image:
+    linear-gradient(0deg, var(--night), rgb(16 22 34 / .38) 42%),
+    linear-gradient(90deg, rgb(16 22 34 / .48), var(--night)),
+    url('./assets/moukana-action.webp');
+  background-position: 64% 38%;
+}
+
+.tournament-interior::after {
+  right: 0;
+  background-image:
+    linear-gradient(0deg, var(--night), rgb(16 22 34 / .35) 48%),
+    linear-gradient(270deg, rgb(16 22 34 / .47), var(--night)),
+    url('./assets/moukana-portrait.webp');
+  background-position: 55% 26%;
+}
+
+.tournament-brand {
+  width: min(24rem, calc(100% - 2 * var(--gutter)));
+  margin: 0 auto clamp(1.75rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.tournament-brand img { display: block; width: 100%; height: auto; }
+.tournament-brand p { margin: .45rem 0 0; color: var(--gold); font-weight: 750; }
+
 .inner-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(1rem, 3vw, 2rem);
-  width: min(72rem, calc(100% - 2 * var(--gutter)));
-  margin: 1rem auto 3rem;
+  width: min(54rem, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
 }
 
-.inner-portrait img {
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: 55% center;
-}
+.tournament-interior .panel { background: rgb(23 31 45 / .96); }
 
-@media (width > 52rem) {
-  .hero--inner { min-height: clamp(17rem, 30vw, 26rem); }
-  .hero--inner .hero-content { max-width: 24rem; }
-}
-
-@media (max-width: 52rem) {
-  .inner-layout { grid-template-columns: minmax(0, 1fr); }
-  .inner-portrait { width: min(100%, 20rem); justify-self: center; }
+@media (max-width: 34rem) {
+  .tournament-interior::before,
+  .tournament-interior::after { width: 78%; }
 }
 
 .tournament-page h1 {
