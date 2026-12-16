@@ -1,8 +1,9 @@
 export async function onRequest({ request, env }) {
   const reply = (data, status = 200) =>
     Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
-  const open = env.INSCRIPTIONS_OUVERTES === 'true' &&
-    /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(env.INSCRIPTIONS_GOOGLE_URL || '') &&
+  const googleUrl = env.INSCRIPTIONS_GOOGLE_URL?.trim();
+  const open = env.INSCRIPTIONS_OUVERTES?.trim() === 'true' &&
+    /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(googleUrl || '') &&
     Boolean(env.INSCRIPTIONS_SECRET);
   if (request.method === 'GET') return reply({ open });
   if (request.method !== 'POST') return reply({ ok: false }, 405);
@@ -19,7 +20,7 @@ export async function onRequest({ request, env }) {
     } catch {
       return reply({ ok: false }, 400);
     }
-    const upstream = await fetch(env.INSCRIPTIONS_GOOGLE_URL, {
+    const upstream = await fetch(googleUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ secret: env.INSCRIPTIONS_SECRET, registration }),
