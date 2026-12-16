@@ -119,14 +119,11 @@
               <li><strong>€2,500</strong> in prize money.</li>
             </ul>
           </div>
-          <p id="rules-status" hidden></p>
-          <a id="rules-link" data-label="review" target="_blank" rel="noopener" hidden></a>
         </section>
         <noscript>Active JavaScript pour afficher le formulaire. Enable JavaScript to display the form.</noscript>
         <form class="panel" id="registration-form" method="post" hidden>
           <input type="hidden" name="langue" id="registration-language" value="fr">
           <input type="hidden" name="version_reglement" id="rules-version">
-          <input type="hidden" name="joueurs" id="roster-data">
           <label><span data-label="team"></span><input name="equipe" maxlength="100" required></label>
           <fieldset>
             <legend data-label="contact"></legend>
@@ -158,7 +155,7 @@
           </fieldset>
           <p data-label="privacy"></p>
           <label class="check"><input type="checkbox" name="accord_reglement" value="oui" required><span data-label="terms"></span></label>
-          <p id="registration-status" role="status" data-label="setup"></p>
+          <p id="registration-status" role="status"></p>
           <button class="button" type="submit" id="registration-submit" data-label="submit" disabled></button>
         </form>
       </div>
@@ -181,11 +178,8 @@
   </template>
   <script type="module" src="./main.js"></script>
   <script>
-    const config = {
-      endpoint: '',
-      rulesVersion: '',
-      rules: { fr: '', en: '' }
-    };
+    const endpoint = '/api/inscriptions';
+    const rulesVersion = '2027-01';
     const translations = {
   "fr": {
     "heading": "Inscrire une équipe",
@@ -209,7 +203,10 @@
     "submit": "Envoyer la demande",
     "privacy": "Les coordonnées du référent sont destinées à l’organisation du tournoi.",
     "setup": "L’envoi des demandes n’est pas encore ouvert.",
-    "review": "Lire le règlement 2027"
+    "review": "Lire le règlement 2027",
+    "sending": "Envoi en cours…",
+    "sent": "Demande reçue. L’organisation reviendra vers toi pour la validation.",
+    "failed": "L’envoi a échoué. Vérifie les informations et réessaie."
   },
   "en": {
     "heading": "Register a team",
@@ -233,7 +230,10 @@
     "submit": "Submit application",
     "privacy": "The tournament organisers will use the team contact details to manage the application.",
     "setup": "Applications are not open yet.",
-    "review": "Read the 2027 rules"
+    "review": "Read the 2027 rules",
+    "sending": "Sending…",
+    "sent": "Application received. The organisers will contact you about approval.",
+    "failed": "Submission failed. Check the information and try again."
   }
 };
     const form = document.querySelector('#registration-form');
@@ -242,9 +242,21 @@
     const players = document.querySelector('#player-list');
     const addButton = document.querySelector('#add-player');
     const template = document.querySelector('#player-template');
-    const rulesLink = document.querySelector('#rules-link');
     const languageButtons = document.querySelectorAll('[data-language]');
-    const open = Boolean(config.endpoint && config.rulesVersion && config.rules.fr && config.rules.en);
+    const status = document.querySelector('#registration-status');
+    const submit = document.querySelector('#registration-submit');
+    let open = false;
+    let sending = false;
+    let sent = false;
+    let registrationId;
+    let statusKey = 'setup';
+
+    function showStatus(key) {
+      statusKey = key;
+      status.hidden = !key;
+      status.textContent = key ? translations[language][key] : '';
+      submit.disabled = !open || sending || sent;
+    }
     let language = 'fr';
 
     function translate(root) {
@@ -269,12 +281,7 @@
       document.querySelectorAll('.rules-copy').forEach((rules) => {
         rules.hidden = rules.lang !== language;
       });
-      const rulesUrl = config.rules[language];
-      document.querySelector('#rules-status').hidden = !rulesUrl;
-      rulesLink.hidden = !rulesUrl;
-      if (rulesUrl) rulesLink.href = rulesUrl;
-      document.querySelector('#rules-status').textContent =
-        rulesUrl ? translations[language].open : '';
+      showStatus(statusKey);
     }
 
     function addPlayer(focus = true) {
@@ -307,24 +314,44 @@
     toggle.addEventListener('change', syncRoster);
     addButton.addEventListener('click', () => addPlayer());
 
-    form.addEventListener('submit', (event) => {
-      if (!open) {
-        event.preventDefault();
-        return;
-      }
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!open || sending || sent) return;
       const lineup = toggle.checked ? Array.from(players.children, (row) => ({
         prenom: row.querySelector('[data-player="prenom"]').value.trim(),
         nom: row.querySelector('[data-player="nom"]').value.trim(),
         numero: row.querySelector('[data-player="numero"]').value,
         gardien: row.querySelector('[data-player="gardien"]').checked
       })) : [];
-      document.querySelector('#roster-data').value = JSON.stringify(lineup);
+      const data = Object.fromEntries(new FormData(form));
+      registrationId ??= crypto.randomUUID();
+      sending = true;
+      showStatus('sending');
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, id: registrationId, joueurs: lineup })
+        });
+        if (!response.ok || !(await response.json()).ok) throw new Error('Submission failed');
+        sent = true;
+      } catch {
+        sent = false;
+      } finally {
+        sending = false;
+        showStatus(sent ? 'sent' : 'failed');
+      }
     });
 
-    if (open) form.action = config.endpoint;
-    document.querySelector('#rules-version').value = config.rulesVersion;
-    document.querySelector('#registration-submit').disabled = !open;
-    document.querySelector('#registration-status').hidden = open;
+    document.querySelector('#rules-version').value = rulesVersion;
+    fetch(endpoint)
+      .then(response => response.ok ? response.json() : null)
+      .then(result => {
+        open = result?.open === true;
+        if (open) showStatus('');
+      })
+      .catch(() => showStatus('setup'));
+
     setLanguage(language);
     syncRoster();
     form.hidden = false;
