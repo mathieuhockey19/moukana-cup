@@ -219,7 +219,7 @@ nav a:hover { color: #ffe0a2; }
 
 .registration-players img {
   display: block;
-  width: 33.333%;
+  width: 25%;
   height: auto;
   opacity: .63;
   mask-image: linear-gradient(#000 58%, transparent 98%);
@@ -259,7 +259,7 @@ nav a:hover { color: #ffe0a2; }
     object-position: left top;
   }
 
-  .registration-players img:nth-child(2) { object-position: right top; }
+  .registration-players img:nth-child(even) { object-position: right top; }
 }
 
 .tournament-page h1 {
