@@ -23,7 +23,9 @@
     .registration input[type="checkbox"] { accent-color: var(--gold); margin-top: .35rem; flex-shrink: 0; }
     .registration input:not([type="checkbox"]):not([type="hidden"]) { width: 100%; padding: .6rem; color: inherit; background: var(--night); border: 1px solid var(--border); border-radius: .35rem; font: inherit; }
     .registration button { font: inherit; cursor: pointer; }
-    .registration button:disabled { opacity: .6; cursor: default; }
+    .registration button:disabled { opacity: .6; cursor: not-allowed; }
+    #registration-status:not([hidden]) { margin-block: .75rem; }
+    #registration-form input[aria-invalid="true"] { outline: 2px solid #f59a90; outline-offset: 2px; }
     .language-switch button, .secondary { color: inherit; background: var(--night); border: 1px solid var(--border); border-radius: .35rem; padding: .45rem .7rem; }
     .language-switch button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
     .player-table-scroll { overflow-x: auto; margin-bottom: .75rem; }
@@ -161,7 +163,7 @@
           </fieldset>
           <p data-label="privacy"></p>
           <label class="check"><input type="checkbox" name="accord_reglement" value="oui" required><span data-label="terms"></span></label>
-          <p id="registration-status" role="status"></p>
+          <p id="registration-status" role="status" tabindex="-1"></p>
           <button class="button" type="submit" id="registration-submit" data-label="submit" disabled></button>
         </form>
       </div>
@@ -213,6 +215,7 @@
     "privacy": "Les coordonnées du référent sont destinées à l’organisation du tournoi.",
     "setup": "L’envoi des demandes n’est pas encore ouvert.",
     "review": "Lire le règlement 2027",
+    "invalid": "Vérifie les champs signalés et coche l’acceptation du règlement avant d’envoyer.",
     "sending": "Envoi en cours…",
     "sent": "Demande reçue. L’organisation reviendra vers toi pour la validation.",
     "failed": "L’envoi a échoué. Vérifie les informations et réessaie."
@@ -243,6 +246,7 @@
     "privacy": "The tournament organisers will use the team contact details to manage the application.",
     "setup": "Applications are not open yet.",
     "review": "Read the 2027 rules",
+    "invalid": "Check the highlighted fields and accept the tournament rules before submitting.",
     "sending": "Sending…",
     "sent": "Application received. The organisers will contact you about approval.",
     "failed": "Submission failed. Check the information and try again."
@@ -326,6 +330,15 @@
     toggle.addEventListener('change', syncRoster);
     addButton.addEventListener('click', () => addPlayer());
 
+    form.addEventListener('invalid', (event) => {
+      event.target.setAttribute('aria-invalid', 'true');
+      if (open) showStatus('invalid');
+    }, true);
+
+    form.addEventListener('input', (event) => {
+      if (event.target.validity?.valid) event.target.removeAttribute('aria-invalid');
+    });
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!open || sending || sent) return;
@@ -342,16 +355,27 @@
       try {
         const response = await fetch(endpoint, {
           method: 'POST',
+          signal: AbortSignal.timeout(25000),
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...data, id: registrationId, joueurs: lineup })
         });
         if (!response.ok || !(await response.json()).ok) throw new Error('Submission failed');
         sent = true;
+        try {
+          sessionStorage.setItem('moukana-registration-receipt', JSON.stringify({
+            id: registrationId,
+            language
+          }));
+          window.location.assign('./inscription-confirmee.html');
+        } catch {
+          // The inline receipt remains available when session storage is disabled.
+        }
       } catch {
         sent = false;
       } finally {
         sending = false;
         showStatus(sent ? 'sent' : 'failed');
+        status.focus();
       }
     });
 

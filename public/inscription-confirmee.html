@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101622">
+    <title>Inscription · Moukana Cup 2027</title>
+    <link rel="icon" type="image/webp" href="./assets/logo-equipe.webp">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="home-link" href="./index.html" aria-label="Moukana Cup, accueil">
+        <img class="monogram" src="./assets/logo-equipe.webp" width="48" height="48" alt="" />
+      </a>
+      <button class="menu-button" id="menu-button" type="button"
+        aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="./inscriptions.html" aria-current="page">Inscriptions</a>
+        <a href="./resultats.html">Résultats</a>
+        <a href="./calendrier.html">Calendrier</a>
+        <a href="./classement.html">Classement</a>
+        <a href="./live.html">Live</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+    </header>
+
+    <main class="tournament-interior">
+      <div class="tournament-brand">
+        <img src="./assets/logo.webp" width="1028" height="386" alt="Moukana Cup 2027" />
+        <p>18–20 juin 2027 · Ris-Orangis</p>
+      </div>
+      <div class="inner-layout">
+        <section class="tournament-page panel" aria-labelledby="page-title">
+          <h1 id="page-title">Suivi de l’inscription</h1>
+          <p id="receipt-message">Ouvre le formulaire pour inscrire ton équipe.</p>
+          <p id="receipt-reference" hidden><span id="receipt-label">Référence</span> · <strong id="receipt-id"></strong></p>
+          <p style="margin-top: 1rem"><a class="button" id="receipt-back" href="./inscriptions.html">Retour aux inscriptions</a></p>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+    <script>
+      try {
+        const receipt = JSON.parse(sessionStorage.getItem('moukana-registration-receipt'));
+        if (receipt && /^[a-f0-9-]{36}$/.test(receipt.id)) {
+          const english = receipt.language === 'en';
+          document.documentElement.lang = english ? 'en' : 'fr';
+          document.querySelector('#page-title').textContent = english ? 'Application received' : 'Demande reçue';
+          document.querySelector('#receipt-message').textContent = english
+            ? 'The organisers will contact you about confirming your team’s registration.'
+            : 'L’organisation reviendra vers toi pour confirmer l’inscription de ton équipe.';
+          document.querySelector('#receipt-label').textContent = english ? 'Reference' : 'Référence';
+          document.querySelector('#receipt-id').textContent = receipt.id;
+          document.querySelector('#receipt-reference').hidden = false;
+          if (english) document.querySelector('#receipt-back').textContent = 'Back to registration';
+        }
+      } catch {
+        // Keep the link to the form available when there is no readable receipt.
+      }
+    </script>
+  </body>
+</html>
