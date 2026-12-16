@@ -226,24 +226,40 @@ nav a:hover { color: #ffe0a2; }
 }
 
 @media (min-width: 64rem) {
+  .tournament-interior:has(.registration-players) {
+    --registration-players-top: clamp(2rem, 5vw, 5rem);
+    --registration-first-row: min(36%, clamp(16rem, 38vw, 42rem));
+    --registration-players-gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .tournament-interior:has(.registration-players)::before,
+  .tournament-interior:has(.registration-players)::after {
+    height: var(--registration-first-row);
+  }
+
   .registration-players {
     position: absolute;
     z-index: -1;
-    inset: 0;
+    inset: calc(var(--registration-players-top) + var(--registration-first-row) + var(--registration-players-gap)) 0 var(--registration-players-gap);
+    display: grid;
+    grid-template-columns: repeat(2, clamp(11rem, calc((100% - 54rem) / 2 + 3rem), 28rem));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    justify-content: space-between;
+    align-items: start;
+    row-gap: var(--registration-players-gap);
     width: auto;
     margin: 0;
   }
 
   .registration-players img {
-    position: absolute;
-    width: clamp(11rem, calc((100% - 54rem) / 2 + 3rem), 28rem);
-    height: min(30%, 34rem);
+    width: 100%;
+    height: 100%;
+    max-height: 34rem;
     object-fit: contain;
+    object-position: left top;
   }
 
-  .registration-players img:nth-child(1) { top: 36%; left: 0; object-position: left top; }
-  .registration-players img:nth-child(2) { top: 44%; right: 0; object-position: right top; }
-  .registration-players img:nth-child(3) { top: 68%; left: 0; object-position: left top; }
+  .registration-players img:nth-child(2) { object-position: right top; }
 }
 
 .tournament-page h1 {
