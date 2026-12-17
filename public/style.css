@@ -204,6 +204,25 @@ nav a:hover { color: #ffe0a2; }
 
 .tournament-interior .panel { background: rgb(23 31 45 / .96); }
 
+.tournament-interior--photo::before,
+.tournament-interior--photo::after { display: none; }
+
+.tournament-photo {
+  overflow: hidden;
+  margin: clamp(1rem, 3vw, 1.5rem) 0 0;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--panel);
+}
+
+.tournament-photo img { display: block; width: 100%; height: auto; }
+
+.tournament-photo figcaption {
+  padding: .6rem 1rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
 @media (max-width: 40rem) {
   .tournament-interior::before,
   .tournament-interior::after {
