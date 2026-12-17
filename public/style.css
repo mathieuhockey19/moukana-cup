@@ -239,33 +239,63 @@ nav a:hover { color: #ffe0a2; }
 }
 
 
+.tournament-interior--cutouts {
+  --players-top: clamp(2rem, 6vw, 4rem);
+  --players-height: clamp(13rem, 24vw, 24rem);
+  --players-width: clamp(6rem, calc((100% - 54rem) / 2 - 1rem), 24rem);
+  --players-inset: clamp(.5rem, 1.4vw, 1.5rem);
+  --players-gap: clamp(1.5rem, 4vw, 3rem);
+  padding-top: var(--players-top);
+}
+
+.tournament-interior--cutouts::before,
+.tournament-interior--cutouts::after {
+  top: var(--players-top);
+  width: var(--players-width);
+  background-position: center top;
+}
+
 .tournament-interior--cutouts::before {
+  left: var(--players-inset);
+  height: calc(var(--players-height) * var(--player-left-scale, 1));
   background-image: var(--player-left);
 }
 
 .tournament-interior--cutouts::after {
+  right: var(--players-inset);
+  height: calc(var(--players-height) * var(--player-right-scale, 1));
   background-image: var(--player-right);
+}
+
+.tournament-intro {
+  display: flow-root;
+  min-height: var(--players-height);
 }
 
 .tournament-players {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1rem;
-  padding-inline: var(--gutter);
-  margin: clamp(2rem, 14vw, 13rem) auto 0;
-  max-width: 100rem;
+  padding-inline: var(--players-inset);
+  margin-top: var(--players-gap);
   pointer-events: none;
 }
 
 .tournament-players img {
-  width: min(33%, 18rem);
-  height: auto;
-  max-height: 23rem;
+  width: var(--players-width);
+  height: calc(var(--players-height) * .9);
   object-fit: contain;
   object-position: center top;
   opacity: .63;
   mask-image: linear-gradient(#000 58%, transparent 98%);
+}
+
+@media (max-width: 64rem) {
+  .tournament-interior--cutouts { --players-width: 23vw; }
+}
+
+@media (max-width: 40rem) {
+  .tournament-interior--cutouts { --players-height: 9rem; }
 }
 
 .registration-players {
