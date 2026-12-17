@@ -140,6 +140,21 @@ nav a:hover { color: #ffe0a2; }
   border-radius: .75rem;
 }
 
+@media (width > 52rem) {
+  .tournament-portrait-frame {
+    position: relative;
+    align-self: stretch;
+  }
+
+  .tournament-portrait {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% center;
+  }
+}
+
 .tournament-link {
   display: block;
   padding: clamp(1rem, 2vw, 1.35rem);
@@ -352,7 +367,7 @@ iframe {
   .logo { width: min(100%, 24rem); margin: 0 auto .65rem; }
   .content { grid-template-columns: 1fr; }
   .tournament { grid-column: auto; }
-  .tournament-portrait { width: min(100%, 24rem); justify-self: center; }
+  .tournament-portrait-frame { width: min(100%, 24rem); justify-self: center; }
 }
 
 @media (max-width: 34rem) {
