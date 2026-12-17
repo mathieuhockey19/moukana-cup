@@ -129,9 +129,15 @@ nav a:hover { color: #ffe0a2; }
 
 .tournament {
   display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  grid-column: span 2;
   gap: 1rem;
+}
+
+.tournament-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
 }
 
 .tournament-link {
@@ -204,25 +210,6 @@ nav a:hover { color: #ffe0a2; }
 
 .tournament-interior .panel { background: rgb(23 31 45 / .96); }
 
-.tournament-interior--photo::before,
-.tournament-interior--photo::after { display: none; }
-
-.tournament-photo {
-  overflow: hidden;
-  margin: clamp(1rem, 3vw, 1.5rem) 0 0;
-  border: 1px solid var(--border);
-  border-radius: .75rem;
-  background: var(--panel);
-}
-
-.tournament-photo img { display: block; width: 100%; height: auto; }
-
-.tournament-photo figcaption {
-  padding: .6rem 1rem;
-  color: var(--muted);
-  font-size: .875rem;
-}
-
 @media (max-width: 40rem) {
   .tournament-interior::before,
   .tournament-interior::after {
@@ -236,6 +223,14 @@ nav a:hover { color: #ffe0a2; }
   .tournament-brand { width: min(19rem, 58%); }
 }
 
+
+.tournament-interior--photo-left::before,
+.tournament-interior--photo-right::after {
+  background-image: var(--player-photo);
+  background-size: cover;
+  background-position: var(--player-position, 50%) 20%;
+  mask-image: radial-gradient(ellipse 66% 64% at 50% 45%, #000 29%, transparent 76%);
+}
 
 .registration-players {
   display: flex;
@@ -356,6 +351,8 @@ iframe {
 
   .logo { width: min(100%, 24rem); margin: 0 auto .65rem; }
   .content { grid-template-columns: 1fr; }
+  .tournament { grid-column: auto; }
+  .tournament-portrait { width: min(100%, 24rem); justify-self: center; }
 }
 
 @media (max-width: 34rem) {
