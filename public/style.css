@@ -239,12 +239,33 @@ nav a:hover { color: #ffe0a2; }
 }
 
 
-.tournament-interior--photo-left::before,
-.tournament-interior--photo-right::after {
-  background-image: var(--player-photo);
-  background-size: cover;
-  background-position: var(--player-position, 50%) 20%;
-  mask-image: radial-gradient(ellipse 66% 64% at 50% 45%, #000 29%, transparent 76%);
+.tournament-interior--cutouts::before {
+  background-image: var(--player-left);
+}
+
+.tournament-interior--cutouts::after {
+  background-image: var(--player-right);
+}
+
+.tournament-players {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-inline: var(--gutter);
+  margin: clamp(2rem, 14vw, 13rem) auto 0;
+  max-width: 100rem;
+  pointer-events: none;
+}
+
+.tournament-players img {
+  width: min(33%, 18rem);
+  height: auto;
+  max-height: 23rem;
+  object-fit: contain;
+  object-position: center top;
+  opacity: .63;
+  mask-image: linear-gradient(#000 58%, transparent 98%);
 }
 
 .registration-players {
