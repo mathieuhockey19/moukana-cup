@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101622">
-  <title>Inscriptions · Moukana Cup 2027</title>
+  <title data-en="Registration · Moukana Cup 2027">Inscriptions · Moukana Cup 2027</title>
   <link rel="icon" type="image/webp" href="./assets/logo-equipe.webp">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=langue">
   <style>
-    .registration-title, .language-switch { display: flex; align-items: center; gap: .75rem; }
+    .registration-title { display: flex; align-items: center; gap: .75rem; }
     .registration-title { justify-content: space-between; flex-wrap: wrap; }
     .registration-title h1 { margin: 0; color: var(--gold); font: clamp(2rem, 5vw, 2.75rem)/1.15 EDO, system-ui, sans-serif; }
     .registration .panel { margin-block: 1rem; }
@@ -26,8 +26,7 @@
     .registration button:disabled { opacity: .6; cursor: not-allowed; }
     #registration-status:not([hidden]) { margin-block: .75rem; }
     #registration-form input[aria-invalid="true"] { outline: 2px solid #f59a90; outline-offset: 2px; }
-    .language-switch button, .secondary { color: inherit; background: var(--night); border: 1px solid var(--border); border-radius: .35rem; padding: .45rem .7rem; }
-    .language-switch button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+    .secondary { color: inherit; background: var(--night); border: 1px solid var(--border); border-radius: .35rem; padding: .45rem .7rem; }
     .player-table-scroll { overflow-x: auto; margin-bottom: .75rem; }
     .player-table { width: 100%; min-width: 33rem; border-collapse: collapse; }
     .player-table th, .player-table td { padding: .3rem; text-align: start; border-bottom: 1px solid var(--border); }
@@ -41,16 +40,16 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="home-link" href="./index.html" aria-label="Moukana Cup, accueil">
+    <a class="home-link" href="./index.html" aria-label="Moukana Cup, accueil" data-en-aria-label="Moukana Cup, home">
       <img class="monogram" src="./assets/logo-equipe.webp" width="48" height="48" alt="" />
     </a>
     <button class="menu-button" id="menu-button" type="button"
       aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
-    <nav id="navigation" aria-label="Navigation principale">
-      <a href="./inscriptions.html" aria-current="page">Inscriptions</a>
-      <a href="./resultats.html">Résultats</a>
-      <a href="./calendrier.html">Calendrier</a>
-      <a href="./classement.html">Classement</a>
+    <nav id="navigation" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+      <a href="./inscriptions.html" aria-current="page" data-en="Registration">Inscriptions</a>
+      <a href="./resultats.html" data-en="Results">Résultats</a>
+      <a href="./calendrier.html" data-en="Schedule">Calendrier</a>
+      <a href="./classement.html" data-en="Standings">Classement</a>
       <a href="./live.html">Live</a>
       <a href="./admin.html">Admin</a>
     </nav>
@@ -64,10 +63,6 @@
       <div class="registration">
         <header class="registration-title">
           <h1 data-label="heading">Inscrire une équipe</h1>
-          <div class="language-switch">
-            <button type="button" data-language="fr" aria-pressed="true" lang="fr"><span aria-hidden="true">🇫🇷</span> Français</button>
-            <button type="button" data-language="en" aria-pressed="false" lang="en"><span aria-hidden="true">🇬🇧</span> English</button>
-          </div>
         </header>
         <section class="panel" aria-labelledby="registration-rules">
           <h2 id="registration-rules" data-label="rules">Règlement du tournoi</h2>
@@ -184,7 +179,7 @@
       <td><button class="secondary" type="button" data-remove-player data-label="remove" data-accessible-label="removePlayer"></button></td>
     </tr>
   </template>
-  <script type="module" src="./main.js"></script>
+  <script type="module" src="./main.js?v=langue"></script>
   <script>
     const endpoint = '/api/inscriptions';
     const rulesVersion = '2027-01';
@@ -258,7 +253,6 @@
     const players = document.querySelector('#player-list');
     const addButton = document.querySelector('#add-player');
     const template = document.querySelector('#player-template');
-    const languageButtons = document.querySelectorAll('[data-language]');
     const status = document.querySelector('#registration-status');
     const submit = document.querySelector('#registration-submit');
     let open = false;
@@ -286,13 +280,8 @@
 
     function setLanguage(nextLanguage) {
       language = nextLanguage;
-      document.documentElement.lang = language;
-      document.title = (language === 'fr' ? 'Inscriptions' : 'Registration') + ' · Moukana Cup 2027';
       document.querySelector('#month').textContent = language === 'fr' ? 'juin' : 'June';
       document.querySelector('#registration-language').value = language;
-      languageButtons.forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.language === language));
-      });
       translate(document);
       document.querySelectorAll('.rules-copy').forEach((rules) => {
         rules.hidden = rules.lang !== language;
@@ -324,9 +313,7 @@
       if (toggle.checked && !players.firstElementChild) addPlayer(false);
     }
 
-    languageButtons.forEach((button) => {
-      button.addEventListener('click', () => setLanguage(button.dataset.language));
-    });
+    document.addEventListener('moukana:languagechange', (event) => setLanguage(event.detail));
     toggle.addEventListener('change', syncRoster);
     addButton.addEventListener('click', () => addPlayer());
 

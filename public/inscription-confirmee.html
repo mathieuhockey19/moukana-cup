@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101622">
-    <title>Inscription · Moukana Cup 2027</title>
+    <title data-en="Registration · Moukana Cup 2027">Inscription · Moukana Cup 2027</title>
     <link rel="icon" type="image/webp" href="./assets/logo-equipe.webp">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=langue">
   </head>
   <body>
     <header class="topbar">
-      <a class="home-link" href="./index.html" aria-label="Moukana Cup, accueil">
+      <a class="home-link" href="./index.html" aria-label="Moukana Cup, accueil" data-en-aria-label="Moukana Cup, home">
         <img class="monogram" src="./assets/logo-equipe.webp" width="48" height="48" alt="" />
       </a>
       <button class="menu-button" id="menu-button" type="button"
         aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
-      <nav id="navigation" aria-label="Navigation principale">
-        <a href="./inscriptions.html" aria-current="page">Inscriptions</a>
-        <a href="./resultats.html">Résultats</a>
-        <a href="./calendrier.html">Calendrier</a>
-        <a href="./classement.html">Classement</a>
+      <nav id="navigation" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+        <a href="./inscriptions.html" aria-current="page" data-en="Registration">Inscriptions</a>
+        <a href="./resultats.html" data-en="Results">Résultats</a>
+        <a href="./calendrier.html" data-en="Schedule">Calendrier</a>
+        <a href="./classement.html" data-en="Standings">Classement</a>
         <a href="./live.html">Live</a>
         <a href="./admin.html">Admin</a>
       </nav>
@@ -28,33 +28,31 @@
     <main class="tournament-interior">
       <div class="tournament-brand">
         <img src="./assets/logo.webp" width="1028" height="386" alt="Moukana Cup 2027" />
-        <p>18–20 juin 2027 · Ris-Orangis</p>
+        <p data-en="18–20 June 2027 · Ris-Orangis">18–20 juin 2027 · Ris-Orangis</p>
       </div>
       <div class="inner-layout">
         <section class="tournament-page panel" aria-labelledby="page-title">
-          <h1 id="page-title">Suivi de l’inscription</h1>
-          <p id="receipt-message">Ouvre le formulaire pour inscrire ton équipe.</p>
-          <p id="receipt-reference" hidden><span id="receipt-label">Référence</span> · <strong id="receipt-id"></strong></p>
-          <p style="margin-top: 1rem"><a class="button" id="receipt-back" href="./inscriptions.html">Retour aux inscriptions</a></p>
+          <h1 id="page-title" data-en="Registration status">Suivi de l’inscription</h1>
+          <p id="receipt-message" data-en="Open the form to register your team.">Ouvre le formulaire pour inscrire ton équipe.</p>
+          <p id="receipt-reference" hidden><span id="receipt-label" data-en="Reference">Référence</span> · <strong id="receipt-id"></strong></p>
+          <p style="margin-top: 1rem"><a class="button" id="receipt-back" href="./inscriptions.html" data-en="Back to registration">Retour aux inscriptions</a></p>
         </section>
       </div>
     </main>
 
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./main.js?v=langue"></script>
     <script>
       try {
         const receipt = JSON.parse(sessionStorage.getItem('moukana-registration-receipt'));
         if (receipt && /^[a-f0-9-]{36}$/.test(receipt.id)) {
-          const english = receipt.language === 'en';
-          document.documentElement.lang = english ? 'en' : 'fr';
-          document.querySelector('#page-title').textContent = english ? 'Application received' : 'Demande reçue';
-          document.querySelector('#receipt-message').textContent = english
-            ? 'The organisers will contact you about confirming your team’s registration.'
-            : 'L’organisation reviendra vers toi pour confirmer l’inscription de ton équipe.';
-          document.querySelector('#receipt-label').textContent = english ? 'Reference' : 'Référence';
+          const heading = document.querySelector('#page-title');
+          const message = document.querySelector('#receipt-message');
+          heading.textContent = 'Demande reçue';
+          heading.dataset.en = 'Application received';
+          message.textContent = 'L’organisation reviendra vers toi pour confirmer l’inscription de ton équipe.';
+          message.dataset.en = 'The organisers will contact you about confirming your team’s registration.';
           document.querySelector('#receipt-id').textContent = receipt.id;
           document.querySelector('#receipt-reference').hidden = false;
-          if (english) document.querySelector('#receipt-back').textContent = 'Back to registration';
         }
       } catch {
         // Keep the link to the form available when there is no readable receipt.

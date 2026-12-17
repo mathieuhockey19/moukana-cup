@@ -5,23 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101622" />
     <meta name="description"
-      content="Moukana Cup, tournoi de roller hockey du 18 au 20 juin 2027 à Ris-Orangis." />
+      content="Moukana Cup, tournoi de roller hockey du 18 au 20 juin 2027 à Ris-Orangis." data-en-content="Moukana Cup, an inline hockey tournament in Ris-Orangis from 18 to 20 June 2027." />
     <title>Moukana Cup 2027</title>
     <link rel="icon" type="image/webp" href="./assets/logo-equipe.webp">
-    <link rel="stylesheet" href="./style.css?v=portrait-aligne" />
+    <link rel="stylesheet" href="./style.css?v=langue" />
   </head>
   <body>
     <header class="topbar">
-      <a class="home-link" href="#accueil" aria-label="Moukana Cup, accueil">
+      <a class="home-link" href="#accueil" aria-label="Moukana Cup, accueil" data-en-aria-label="Moukana Cup, home">
         <img class="monogram" src="./assets/logo-equipe.webp" width="48" height="48" alt="" />
       </a>
       <button class="menu-button" id="menu-button" type="button"
         aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
-      <nav id="navigation" aria-label="Navigation principale">
-        <a href="./inscriptions.html">Inscriptions</a>
-        <a href="./resultats.html">Résultats</a>
-        <a href="./calendrier.html">Calendrier</a>
-        <a href="./classement.html">Classement</a>
+      <nav id="navigation" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+        <a href="./inscriptions.html" data-en="Registration">Inscriptions</a>
+        <a href="./resultats.html" data-en="Results">Résultats</a>
+        <a href="./calendrier.html" data-en="Schedule">Calendrier</a>
+        <a href="./classement.html" data-en="Standings">Classement</a>
         <a href="./live.html">Live</a>
         <a href="./admin.html">Admin</a>
       </nav>
@@ -31,65 +31,65 @@
       <section id="accueil" class="hero" aria-labelledby="titre">
         <div class="hero-photo">
           <img src="./assets/moukana-action.webp" width="5120" height="3415"
-            alt="Un joueur de roller hockey en action sur le terrain" fetchpriority="high" />
+            alt="Un joueur de roller hockey en action sur le terrain" data-en-alt="An inline hockey player in action" fetchpriority="high" />
         </div>
         <div class="hero-content">
           <h1 id="titre">
             <img class="logo" src="./assets/logo.webp" width="1028" height="386" alt="Moukana Cup 2027" />
           </h1>
-          <p>Tournoi de roller hockey</p>
-          <p class="dates">18–20 juin 2027 <span>· <a href="#lieu">Ris-Orangis</a></span></p>
-          <a class="button" href="./inscriptions.html">Inscrire une équipe</a>
+          <p data-en="Inline hockey tournament">Tournoi de roller hockey</p>
+          <p class="dates"><span data-en="18–20 June 2027">18–20 juin 2027</span> <span>· <a href="#lieu">Ris-Orangis</a></span></p>
+          <a class="button" href="./inscriptions.html" data-en="Register a team">Inscrire une équipe</a>
         </div>
       </section>
 
       <div class="content">
         <section id="lieu" class="venue" aria-labelledby="titre-lieu">
           <img class="venue-photo" src="./assets/ris.webp" width="1020" height="680"
-            alt="Vue de la piste de roller hockey depuis les tribunes" loading="lazy" />
+            alt="Vue de la piste de roller hockey depuis les tribunes" data-en-alt="View of the inline hockey rink from the stands" loading="lazy" />
           <div class="venue-content">
-            <h2 id="titre-lieu">Lieu du tournoi</h2>
+            <h2 id="titre-lieu" data-en="Tournament venue">Lieu du tournoi</h2>
             <p>Halle Jacki Trévisan · Ris-Orangis</p>
           </div>
         </section>
 
         <section class="champions" aria-labelledby="titre-champions">
           <img class="champions-photo" src="./assets/champions-2026.webp" width="1201" height="1201"
-            alt="L’équipe Kurva pose avec le trophée de la Moukana Cup 2026" loading="lazy" />
+            alt="L’équipe Kurva pose avec le trophée de la Moukana Cup 2026" data-en-alt="Team Kurva with the 2026 Moukana Cup trophy" loading="lazy" />
           <div class="champions-content">
-            <h2 id="titre-champions">Kurva, champions 2026</h2>
+            <h2 id="titre-champions" data-en="Kurva, 2026 champions">Kurva, champions 2026</h2>
           </div>
         </section>
 
-        <section class="tournament" aria-label="Pages du tournoi">
+        <section class="tournament" aria-label="Pages du tournoi" data-en-aria-label="Tournament pages">
           <a id="inscription" class="panel tournament-link" href="./inscriptions.html">
-            <h2>Inscriptions</h2>
-            <p>Consulte le règlement et prépare l’inscription de ton équipe.</p>
+            <h2 data-en="Registration">Inscriptions</h2>
+            <p data-en="Read the rules and get your team ready to register.">Consulte le règlement et prépare l’inscription de ton équipe.</p>
           </a>
           <a id="resultats" class="panel tournament-link" href="./resultats.html">
-            <h2>Résultats</h2>
-            <p>Les résultats seront publiés pendant le tournoi.</p>
+            <h2 data-en="Results">Résultats</h2>
+            <p data-en="Results will be posted during the tournament.">Les résultats seront publiés pendant le tournoi.</p>
           </a>
           <a id="calendrier" class="panel tournament-link" href="./calendrier.html">
-            <h2>Calendrier</h2>
-            <p>Le calendrier des matchs est en préparation.</p>
+            <h2 data-en="Schedule">Calendrier</h2>
+            <p data-en="The match schedule is being prepared.">Le calendrier des matchs est en préparation.</p>
           </a>
           <a id="classement" class="panel tournament-link" href="./classement.html">
-            <h2>Classement</h2>
-            <p>Le classement sera disponible après les premiers matchs.</p>
+            <h2 data-en="Standings">Classement</h2>
+            <p data-en="Standings will be available after the first matches.">Le classement sera disponible après les premiers matchs.</p>
           </a>
           <a id="live" class="panel tournament-link" href="./live.html">
             <h2>Live</h2>
-            <p>Retrouve les matchs en direct pendant le tournoi.</p>
+            <p data-en="Watch the matches live during the tournament.">Retrouve les matchs en direct pendant le tournoi.</p>
           </a>
         </section>
         <div class="tournament-portrait-frame">
           <img class="tournament-portrait" src="./assets/moukana-portrait.webp" width="2025" height="3078"
-            alt="Joueur en maillot blanc qui regarde sur le côté" loading="lazy" decoding="async" />
+            alt="Joueur en maillot blanc qui regarde sur le côté" data-en-alt="Player in a white jersey looking to the side" loading="lazy" decoding="async" />
         </div>
       </div>
     </main>
 
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./main.js?v=langue"></script>
   </body>
 </html>

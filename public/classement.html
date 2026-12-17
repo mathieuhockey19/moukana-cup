@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101622">
-    <title>Classement · Moukana Cup 2027</title>
+    <title data-en="Standings · Moukana Cup 2027">Classement · Moukana Cup 2027</title>
     <link rel="icon" type="image/webp" href="./assets/logo-equipe.webp">
-    <link rel="stylesheet" href="./style.css?v=joueurs-alignes">
+    <link rel="stylesheet" href="./style.css?v=langue">
   </head>
   <body>
     <header class="topbar">
-      <a class="home-link" href="./index.html" aria-label="Moukana Cup, accueil">
+      <a class="home-link" href="./index.html" aria-label="Moukana Cup, accueil" data-en-aria-label="Moukana Cup, home">
         <img class="monogram" src="./assets/logo-equipe.webp" width="48" height="48" alt="" />
       </a>
       <button class="menu-button" id="menu-button" type="button"
         aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
-      <nav id="navigation" aria-label="Navigation principale">
-        <a href="./inscriptions.html">Inscriptions</a>
-        <a href="./resultats.html">Résultats</a>
-        <a href="./calendrier.html">Calendrier</a>
-        <a href="./classement.html" aria-current="page">Classement</a>
+      <nav id="navigation" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+        <a href="./inscriptions.html" data-en="Registration">Inscriptions</a>
+        <a href="./resultats.html" data-en="Results">Résultats</a>
+        <a href="./calendrier.html" data-en="Schedule">Calendrier</a>
+        <a href="./classement.html" aria-current="page" data-en="Standings">Classement</a>
         <a href="./live.html">Live</a>
         <a href="./admin.html">Admin</a>
       </nav>
@@ -30,12 +30,12 @@
       <div class="tournament-intro">
         <div class="tournament-brand">
           <img src="./assets/logo.webp" width="1028" height="386" alt="Moukana Cup 2027" />
-          <p>18–20 juin 2027 · Ris-Orangis</p>
+          <p data-en="18–20 June 2027 · Ris-Orangis">18–20 juin 2027 · Ris-Orangis</p>
         </div>
         <div class="inner-layout">
           <section class="tournament-page panel" aria-labelledby="page-title">
-            <h1 id="page-title">Classement</h1>
-            <p>Cette page sera disponible pendant le tournoi.</p>
+            <h1 id="page-title" data-en="Standings">Classement</h1>
+            <p data-en="This page will be available during the tournament.">Cette page sera disponible pendant le tournoi.</p>
           </section>
         </div>
       </div>
@@ -45,6 +45,6 @@
       </div>
     </main>
 
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./main.js?v=langue"></script>
   </body>
 </html>
